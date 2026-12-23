@@ -1,0 +1,18 @@
+@page
+@model IndexModel
+
+<partial name="_HomeHero" model="Model" />
+<partial name="_HomePracticeAreas" model="Model" />
+<partial name="_HomeProcess" model="Model" />
+<partial name="_HomeBooking" model="Model" />
+<partial name="_HomeLawyer" model="Model" />
+<partial name="_HomeFaqContact" model="Model" />
+
+@section Head {
+    @* Veri bloğu (çalıştırılmaz); JsonSerializer < ve > karakterlerini kaçırdığı için güvenlidir. *@
+    <script type="application/ld+json">@Html.Raw(Model.StructuredDataJson())</script>
+}
+
+@section Scripts {
+    <script src="~/js/booking.js" asp-append-version="true" defer></script>
+}

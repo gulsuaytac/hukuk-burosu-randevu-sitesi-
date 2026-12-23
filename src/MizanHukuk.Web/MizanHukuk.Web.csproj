@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Sunum katmanı: Razor Pages, büro paneli, randevu API'si. Tüm katmanları burada birleştirir. -->
+  <ItemGroup>
+    <ProjectReference Include="..\MizanHukuk.Application\MizanHukuk.Application.csproj" />
+    <ProjectReference Include="..\MizanHukuk.Infrastructure\MizanHukuk.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Geliştirme ayarları (paylaşılmış test şifresi/anahtarı içerir) ve yerel veritabanı ASLA yayın paketine girmez. -->
+    <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+    <!-- Yayın ayarları (şifre özeti, 2FA anahtarı, SMTP şifresi) yalnızca sunucuda oluşturulur; paket yeniden yüklenince ezilmez. -->
+    <Content Update="appsettings.Production.json" CopyToPublishDirectory="Never" />
+    <None Update="*.db;*.db-shm;*.db-wal" CopyToPublishDirectory="Never" />
+    <None Update="backups\**" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- İki aşamalı doğrulama kurulumunda terminalde QR kod göstermek için (setup-2fa komutu). -->
+    <PackageReference Include="QRCoder" Version="1.7.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Yalnızca "dotnet ef migrations add" komutu için; yayına alınan siteye dahil edilmez. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

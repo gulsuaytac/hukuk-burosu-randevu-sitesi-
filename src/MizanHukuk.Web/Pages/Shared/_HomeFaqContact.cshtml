@@ -1,0 +1,42 @@
+@model IndexModel
+@{
+    var firm = Model.Firm;
+}
+
+<section class="section section--tight-top" id="sss">
+    <div class="wrap two-columns">
+        <div>
+            <div class="section-head">
+                <p class="eyebrow">Sık sorulanlar</p>
+                <h2>Görüşmeden önce</h2>
+                <div class="rule"></div>
+            </div>
+            <details open><summary>İlk görüşme ücretli mi?</summary><p>Evet. Danışmanlık ücreti, Türkiye Barolar Birliği Avukatlık Asgari Ücret Tarifesi'nin altında olamaz ve randevu onaylanırken size yazılı veya sözlü olarak önceden bildirilir. Dava takibine karar verirseniz bu ücret vekâlet ücretinden düşülebilir.</p></details>
+            <details><summary>Yanımda hangi belgeleri getirmeliyim?</summary><p>Kimliğiniz ve konuyla ilgili elinizdeki her şey: sözleşmeler, ihtarnameler, tebligatlar, mahkeme veya icra evrakı, yazışmalar. Tebligat aldıysanız tebliğ tarihini mutlaka not edin; itiraz süreleri bu tarihten başlar.</p></details>
+            <details><summary>Vekâletname nasıl verilir?</summary><p>Dava veya takip için avukata noterden vekâletname verilir. Yurt dışındaysanız Türk konsolosluğu üzerinden de düzenlenebilir. Görüşmede hangi yetkilerin gerektiğini birlikte belirleriz.</p></details>
+            <details><summary>Anlattıklarım gizli kalır mı?</summary><p>Avukatlık Kanunu'nun 36. maddesi uyarınca avukat, mesleği nedeniyle öğrendiği bilgileri açıklayamaz. Bu yükümlülük vekâlet ilişkisi kurulmasa da ön görüşme için geçerlidir.</p></details>
+        </div>
+        <div id="iletisim">
+            <div class="section-head">
+                <p class="eyebrow">İletişim</p>
+                <h2>Büromuz</h2>
+                <div class="rule"></div>
+            </div>
+            <div class="contact">
+                @if (firm.HasAddress)
+                {
+                    <div class="contact__item"><span class="contact__label">Adres</span><span class="contact__value">@firm.Address</span></div>
+                }
+                <div class="contact__item"><span class="contact__label">Telefon</span><span class="contact__value"><a href="tel:@firm.PhoneDisplay.Replace(" ", "")">@firm.PhoneDisplay</a></span></div>
+                <div class="contact__item"><span class="contact__label">E-posta</span><span class="contact__value"><a href="mailto:@firm.Email">@firm.Email</a></span></div>
+                <div class="contact__item">
+                    <span class="contact__label">Çalışma saatleri</span>
+                    <div class="hours">
+                        <span>Pazartesi – Cuma</span><span>@Model.Booking.HoursText</span>
+                        <span>Cumartesi, Pazar ve resmî tatiller</span><span>Kapalı</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

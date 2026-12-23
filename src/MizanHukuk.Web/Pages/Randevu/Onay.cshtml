@@ -1,0 +1,41 @@
+@page
+@model MizanHukuk.Web.Pages.Randevu.OnayModel
+@inject IOptions<FirmOptions> FirmOptions
+@{
+    ViewData.SetMetadata(title: "Talebiniz alındı", noIndex: true);
+    var confirmation = Model.Confirmation;
+    var firm = FirmOptions.Value;
+}
+
+<section class="section page-narrow">
+    <div class="wrap">
+        <div class="card done">
+            <span class="done__ref">Referans kodunuz: @confirmation.ReferenceCode</span>
+            <h1>Teşekkürler, talebiniz alındı</h1>
+            <p class="lead">
+                @confirmation.DateText, saat @confirmation.TimeText için <b>@confirmation.PracticeArea</b> konulu
+                @confirmation.MeetingLabel.ToLower(Labels.Turkish) talebiniz kaydedildi.
+            </p>
+            <span class="pill status-pending">Onay bekliyor</span>
+
+            <h2 class="done__subtitle">Bundan sonra ne olacak?</h2>
+            <ol class="done__steps">
+                <li>Aynı iş günü içinde <b>@confirmation.Phone</b> numarasından sizi arayarak randevuyu onaylayacağız.</li>
+                @if (confirmation.ConfirmationEmailSent)
+                {
+                    <li>Talebinizin özeti e-posta adresinize de gönderildi. Gelen kutunuzda göremezseniz gereksiz (spam) klasörüne bakın.</li>
+                }
+                else
+                {
+                    <li>Bu sayfadaki referans kodunu not almanızı öneririz; randevuyla ilgili görüşmelerde size kolaylık sağlar.</li>
+                }
+                <li>Görüşmeden önce konuyla ilgili sözleşme, tebligat, yazışma gibi belgeleri hazır bulundurun.</li>
+            </ol>
+
+            <p class="hint">Randevuyu değiştirmek veya iptal etmek için referans kodunuzla @firm.PhoneDisplay numarasını arayabilirsiniz.</p>
+            <div class="cta-row">
+                <a class="btn btn-navy" asp-page="/Index">Ana sayfaya dön</a>
+            </div>
+        </div>
+    </div>
+</section>

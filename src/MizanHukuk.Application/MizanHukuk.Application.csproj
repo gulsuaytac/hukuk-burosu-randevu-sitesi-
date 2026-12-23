@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Kullanım senaryoları. Yalnızca Domain'e bağımlıdır; veritabanını arayüzler üzerinden kullanır. -->
+  <ItemGroup>
+    <ProjectReference Include="..\MizanHukuk.Domain\MizanHukuk.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MizanHukuk.Tests" />
+  </ItemGroup>
+</Project>

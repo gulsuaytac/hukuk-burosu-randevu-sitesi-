@@ -1,0 +1,115 @@
+@model IndexModel
+@{
+    var selected = SlotValue.Parse(Model.Input.Slot);
+}
+
+<section class="section" id="randevu">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">Online randevu</p>
+            <h2>Görüşme saatinizi seçin</h2>
+            <p class="lead">Hafta içi @Model.Booking.HoursText arasında @Model.Booking.DurationText süren görüşmeler. Seçtiğiniz saat, formu gönderdiğinizde sizin adınıza ayrılır; büromuz onay için sizi arar.</p>
+        </div>
+
+        <div class="desk">
+            <div class="card">
+                <form class="booking-form" method="post" asp-fragment="randevu" data-booking-form data-availability-url="/api/availability">
+                    <fieldset class="form-step">
+                        <legend><span class="form-step__number">1</span><span class="form-step__title">Görüşme konusu</span></legend>
+                        <div class="chips @(Model.IsInvalid(BookingField.PracticeArea) ? "is-invalid" : null)" role="radiogroup" aria-label="Konu" aria-describedby="@(Model.IsInvalid(BookingField.PracticeArea) ? "booking-error" : null)">
+                            @foreach (var (area, index) in Model.BookableAreas.Select((area, index) => (area, index)))
+                            {
+                                <label class="chip">
+                                    <input type="radio" name="Input.PracticeArea" value="@area" checked="@(Model.Input.PracticeArea == area)" data-summary-source="area" autofocus="@(index == 0 && Model.IsInvalid(BookingField.PracticeArea))">
+                                    <span>@area</span>
+                                </label>
+                            }
+                        </div>
+                        <div class="modes @(Model.IsInvalid(BookingField.MeetingType) ? "is-invalid" : null)" role="radiogroup" aria-label="Görüşme şekli">
+                            @foreach (var (type, name) in Labels.MeetingTypeNames)
+                            {
+                                <label class="mode">
+                                    <input type="radio" name="Input.MeetingType" value="@type" checked="@(Model.Input.MeetingType == type)" data-summary-source="type" data-label="@name">
+                                    <b>@name</b><span>@Labels.MeetingTypeHint(type, Model.Firm)</span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-step">
+                        <legend><span class="form-step__number">2</span><span class="form-step__title">Tarih ve saat</span></legend>
+                        <div class="days @(Model.IsInvalid(BookingField.Slot) ? "is-invalid" : null)" role="group" aria-label="Tarih" tabindex="@(Model.IsInvalid(BookingField.Slot) ? "-1" : null)" autofocus="@Model.IsInvalid(BookingField.Slot)">
+                            @foreach (var day in Model.Days)
+                            {
+                                var status = day.ClosedReason is not null ? "Tatil" : day.IsBookable ? null : "Dolu";
+                                <button type="button" class="day" data-day="@day.Date.ToString("yyyy-MM-dd")" aria-pressed="@(Model.ActiveDay == day.Date ? "true" : "false")" disabled="@(!day.IsBookable)" aria-label="@Labels.LongDate(day.Date)@(status is null ? null : $", {status}")">
+                                    <small>@Labels.ShortWeekday(day.Date)</small><b>@day.Date.Day</b><i><span data-day-status>@status</span></i>
+                                </button>
+                            }
+                        </div>
+
+                        @foreach (var day in Model.Days.Where(day => day.Slots.Count > 0))
+                        {
+                            <div class="times-group @(Model.ActiveDay == day.Date ? "is-active" : null)" data-day-group="@day.Date.ToString("yyyy-MM-dd")" data-label="@Labels.LongDate(day.Date)">
+                                <p class="times-group__title">@Labels.LongDate(day.Date)</p>
+                                @if (day.Note is not null)
+                                {
+                                    <p class="hint">@day.Note</p>
+                                }
+                                <div class="times" role="radiogroup" aria-label="@Labels.LongDate(day.Date) saatleri">
+                                    @foreach (var slot in day.Slots)
+                                    {
+                                        <label class="time">
+                                            <input type="radio" name="Input.Slot" value="@SlotValue.From(day.Date, slot.Time)" checked="@Model.IsSelected(day.Date, slot.Time)" disabled="@(!slot.IsFree)" data-summary-source="slot" data-time-range="@Labels.TimeRange(slot.Time, Model.SlotDuration)">
+                                            <span>@Labels.Time(slot.Time)</span>
+                                        </label>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        <div class="slot-legend"><span class="is-free">Uygun</span><span class="is-selected">Seçili</span><span class="is-full">Dolu</span></div>
+                    </fieldset>
+
+                    <fieldset class="form-step">
+                        <legend><span class="form-step__number">3</span><span class="form-step__title">İletişim bilgileriniz</span></legend>
+                        <div class="field-row">
+                            <div class="field"><label for="field-name">Ad soyad</label><input id="field-name" name="Input.FullName" value="@Model.Input.FullName" autocomplete="name" required maxlength="150" aria-invalid="@(Model.IsInvalid(BookingField.FullName) ? "true" : null)" aria-describedby="@(Model.IsInvalid(BookingField.FullName) ? "booking-error" : null)" autofocus="@Model.IsInvalid(BookingField.FullName)"></div>
+                            <div class="field"><label for="field-phone">Telefon</label><input id="field-phone" name="Input.Phone" value="@Model.Input.Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required maxlength="30" aria-invalid="@(Model.IsInvalid(BookingField.Phone) ? "true" : null)" aria-describedby="@(Model.IsInvalid(BookingField.Phone) ? "booking-error" : null)" autofocus="@Model.IsInvalid(BookingField.Phone)"></div>
+                        </div>
+                        <div class="field"><label for="field-email">E-posta</label><input id="field-email" name="Input.Email" value="@Model.Input.Email" type="email" autocomplete="email" required maxlength="200" aria-invalid="@(Model.IsInvalid(BookingField.Email) ? "true" : null)" aria-describedby="@(Model.IsInvalid(BookingField.Email) ? "booking-error" : null)" autofocus="@Model.IsInvalid(BookingField.Email)"></div>
+                        <div class="field">
+                            <label for="field-note">Konuyu kısaca anlatın <span class="field__optional">(isteğe bağlı)</span></label>
+                            <textarea id="field-note" name="Input.Note" maxlength="1200" aria-describedby="note-hint@(Model.IsInvalid(BookingField.Note) ? " booking-error" : null)" aria-invalid="@(Model.IsInvalid(BookingField.Note) ? "true" : null)" autofocus="@Model.IsInvalid(BookingField.Note)" placeholder="Örn. İşten çıkarıldım, kıdem tazminatım ödenmedi. Fesih bildirimi elimde.">@Model.Input.Note</textarea>
+                            <p class="hint" id="note-hint">Lütfen sağlık bilgisi, sabıka kaydı gibi özel nitelikli kişisel verilerinizi bu alana yazmayın; bunları görüşmede paylaşabilirsiniz.</p>
+                        </div>
+                        @* Bot tuzağı: ekranda ve ekran okuyucularda görünmez. *@
+                        <div class="honeypot" aria-hidden="true">
+                            <label for="field-website">Web siteniz</label>
+                            <input id="field-website" name="Input.Website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <label class="consent @(Model.IsInvalid(BookingField.Consent) ? "is-invalid" : null)"><input type="checkbox" name="Input.Consent" value="true" checked="@Model.Input.Consent" aria-invalid="@(Model.IsInvalid(BookingField.Consent) ? "true" : null)" aria-describedby="@(Model.IsInvalid(BookingField.Consent) ? "booking-error" : null)" autofocus="@Model.IsInvalid(BookingField.Consent)"><span>Kişisel verilerimin randevu sürecinin yürütülmesi amacıyla işlenmesine ilişkin <a asp-page="/Kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum.</span></label>
+                        @if (Model.ErrorMessage is not null)
+                        {
+                            <p class="form-error" id="booking-error" role="alert">@Model.ErrorMessage</p>
+                        }
+                        <p class="form-error" role="alert" data-live-error hidden></p>
+                        <div><button class="btn btn-navy" type="submit" data-loading-text="Gönderiliyor…">Randevu talebini gönder</button></div>
+                    </fieldset>
+                </form>
+            </div>
+
+            <aside class="card summary" aria-live="polite">
+                <h3>Randevu özeti</h3>
+                <dl>
+                    <div><dt>Konu</dt><dd data-summary="area" class="@(Model.Input.PracticeArea is null ? "is-empty" : null)">@(Model.Input.PracticeArea ?? "Seçilmedi")</dd></div>
+                    <div><dt>Şekil</dt><dd data-summary="type">@Labels.MeetingTypeName(Model.Input.MeetingType)</dd></div>
+                    <div><dt>Tarih</dt><dd data-summary="date" class="@(selected is null ? "is-empty" : null)">@(selected is { } date ? Labels.LongDate(date.Date) : "Seçilmedi")</dd></div>
+                    <div><dt>Saat</dt><dd data-summary="time" class="@(selected is null ? "is-empty" : null)">@(selected is { } time ? Labels.TimeRange(time.Time, Model.SlotDuration) : "Seçilmedi")</dd></div>
+                    <div><dt>Süre</dt><dd>@Model.Booking.DurationText</dd></div>
+                    <div><dt>Dil</dt><dd>Türkçe</dd></div>
+                </dl>
+                <p class="summary__fee">Danışmanlık ücreti, Türkiye Barolar Birliği Avukatlık Asgari Ücret Tarifesi'nin altında olmamak üzere onay görüşmesinde yazılı veya sözlü olarak bildirilir.</p>
+            </aside>
+        </div>
+    </div>
+</section>

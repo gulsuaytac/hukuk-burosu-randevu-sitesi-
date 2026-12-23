@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dış dünya: veritabanı (Entity Framework Core + SQLite), e-posta (MailKit) ve sistem saati. -->
+  <ItemGroup>
+    <ProjectReference Include="..\MizanHukuk.Application\MizanHukuk.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.11" />
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <!-- MailKit'in getirdiği eski sürümdeki güvenlik açığı için yamalı sürüm sabitlendi. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MizanHukuk.Tests" />
+  </ItemGroup>
+</Project>

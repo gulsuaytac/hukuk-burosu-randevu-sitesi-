@@ -1,0 +1,10 @@
+@* Logo: terazi simgesi + büro adı. Ad ve alt satır appsettings.json → Firm:BrandName / BrandTagline. *@
+@inject IOptions<FirmOptions> FirmOptions
+@{
+    var firm = FirmOptions.Value;
+    var iconSize = ViewData["IconSize"] as int? ?? 34;
+}
+<a class="brand" href="/" aria-label="@firm.Name ana sayfa">
+    <svg width="@iconSize" height="@iconSize" viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#d4b06a" stroke-width="1.5" stroke-linecap="round"><path d="M17 4v24M9 28h16M6 9h22"/><path d="M6 9l-4 9h8zM28 9l-4 9h8z"/><path d="M2 18a4 2.4 0 0 0 8 0M24 18a4 2.4 0 0 0 8 0"/><circle cx="17" cy="4" r="1.4" fill="#d4b06a"/></g></svg>
+    <span><b>@firm.BrandName</b><small>@firm.BrandTagline</small></span>
+</a>

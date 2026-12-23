@@ -1,0 +1,28 @@
+@page
+@model MizanHukuk.Web.Pages.Admin.DogrulamaModel
+@{
+    ViewData.SetMetadata(title: "İki aşamalı doğrulama", noIndex: true);
+}
+
+<section class="section page-narrow">
+    <div class="wrap">
+        <form class="card login" method="post">
+            <h1>Doğrulama kodu</h1>
+            <p class="hint">Telefonunuzdaki doğrulama uygulamasını (Google Authenticator, Microsoft Authenticator vb.) açın ve “Büro Paneli” için gösterilen 6 haneli kodu girin.</p>
+            <div class="field">
+                <label for="code">6 haneli kod</label>
+                <input id="code" name="Code" inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7"
+                       autocomplete="one-time-code" required autofocus class="code-input"
+                       aria-invalid="@(Model.ErrorMessage is null ? null : "true")">
+            </div>
+            <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl">
+            @if (Model.ErrorMessage is not null)
+            {
+                <p class="form-error" role="alert">@Model.ErrorMessage</p>
+            }
+            <button class="btn btn-navy" type="submit" data-loading-text="Doğrulanıyor…">Doğrula ve giriş yap</button>
+            <p class="hint">Telefonunuza erişemiyorsanız: docs/KURULUM.md dosyasındaki “Telefonu kaybettim” bölümüne bakın.</p>
+            <a class="hint" asp-page="/Admin/Giris">← Giriş ekranına dön</a>
+        </form>
+    </div>
+</section>

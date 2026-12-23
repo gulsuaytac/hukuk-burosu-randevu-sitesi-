@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- İş kuralları. Hiçbir pakete ve diğer katmanlara bağımlı değildir. -->
+</Project>

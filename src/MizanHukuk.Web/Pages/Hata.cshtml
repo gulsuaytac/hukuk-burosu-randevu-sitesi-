@@ -1,0 +1,19 @@
+@page "/hata/{code:int}"
+@model MizanHukuk.Web.Pages.HataModel
+@{
+    ViewData.SetMetadata(title: Model.Title, noIndex: true);
+}
+
+<section class="section page-narrow">
+    <div class="wrap">
+        <div class="card done error-page">
+            <span class="done__ref">@Model.Code</span>
+            <h1>@Model.Title</h1>
+            <p class="lead">@Model.Message</p>
+            <div class="cta-row">
+                <a class="btn btn-navy" href="/">Ana sayfaya dön</a>
+                <a class="btn btn-outline" href="/#randevu">Randevu al</a>
+            </div>
+        </div>
+    </div>
+</section>

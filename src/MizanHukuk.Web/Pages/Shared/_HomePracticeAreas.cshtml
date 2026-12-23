@@ -1,0 +1,27 @@
+@model IndexModel
+
+<section class="section" id="alanlar">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">Çalışma alanları</p>
+            <h2>Danışmanlık verdiğimiz konular</h2>
+            <div class="rule"></div>
+        </div>
+        @* Kartlar appsettings.json → PracticeAreas listesinden gelir. *@
+        <div class="areas">
+            @foreach (var area in Model.PracticeAreas)
+            {
+                <article class="area">
+                    <span class="area__code">@area.Code</span>
+                    <h3>@area.Name</h3>
+                    <p>@area.Summary</p>
+                </article>
+            }
+            <a class="area area--cta" href="#randevu">
+                <span class="area__code">Konunuz listede yok mu?</span>
+                <h3>Ön görüşmede birlikte değerlendirelim</h3>
+                <p>Randevu formunda "Diğer" seçeneğini işaretleyin. →</p>
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,58 @@
+@page "/kullanim-kosullari"
+@inject IOptions<FirmOptions> FirmOptions
+@{
+    ViewData.SetMetadata(
+        title: "Kullanım Koşulları",
+        description: "İnternet sitesinin ve online randevu sisteminin kullanım koşulları.");
+    var firm = FirmOptions.Value;
+}
+@*
+    TASLAK — Yayına almadan önce avukat tarafından gözden geçirilmelidir.
+*@
+
+<section class="section page-narrow">
+    <div class="wrap legal-text">
+        <p class="eyebrow">Yasal bilgilendirme</p>
+        <h1>Kullanım Koşulları</h1>
+        <p>Bu internet sitesini ziyaret eden ve randevu sistemini kullanan herkes aşağıdaki koşulları kabul etmiş sayılır.</p>
+
+        <h2>1. Sitenin amacı</h2>
+        <p>Bu site, @firm.LawyerName tarafından, 1136 sayılı Avukatlık Kanunu ve Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği’ne uygun olarak yalnızca tanıtım ve bilgilendirme amacıyla yayınlanmaktadır.</p>
+
+        <h2>2. İçerik hukuki görüş değildir</h2>
+        <p>Sitede yer alan bilgiler genel niteliktedir ve hukuki görüş ya da danışmanlık yerine geçmez. Her hukuki durum kendine özgüdür; somut durumunuz için bir avukattan görüş almadan bu bilgilere dayanarak işlem yapmayınız. Mevzuat ve içtihat değişebileceğinden içeriğin güncelliği garanti edilmez.</p>
+
+        <h2>3. Avukat–müvekkil ilişkisi</h2>
+        <p>Randevu formunu doldurmak, e-posta veya telefon ile iletişime geçmek tek başına avukat–müvekkil ilişkisi ya da vekâlet ilişkisi kurmaz. Vekâlet ilişkisi ancak taraflar arasında avukatlık ücret sözleşmesinin yapılması ve vekâletname verilmesiyle kurulur.</p>
+
+        <h2>4. Randevu talepleri</h2>
+        <ul>
+            <li>Formla gönderilen talep, randevu tarafımızdan telefonla onaylanana kadar kesinleşmiş sayılmaz.</li>
+            <li>Formda doğru ve güncel bilgi vermekle yükümlüsünüz. Başkası adına veya yanıltıcı bilgiyle talep oluşturulamaz.</li>
+            <li>Mesleki kurallar gereği, aynı uyuşmazlıkta karşı tarafı temsil ettiğimiz durumlarda veya çıkar çatışması bulunduğunda randevu talebi reddedilebilir.</li>
+            <li>Danışmanlık ücreti, Türkiye Barolar Birliği Avukatlık Asgari Ücret Tarifesi’nin altında olmamak üzere randevu onaylanırken bildirilir.</li>
+            <li>Danışmanlık veya avukatlık ücretinin kararlaştırılan koşullarda ödenmemesi hâlinde, ücret alacağı icra takibi dâhil yasal yollarla tahsil edilebilir. Bu kapsamda kişisel verilerin nasıl işlendiği <a asp-page="/Kvkk">Gizlilik ve KVKK Aydınlatma Metni</a>’nde açıklanmıştır.</li>
+        </ul>
+
+        <h2>5. Fikri mülkiyet</h2>
+        <p>Sitedeki metin, tasarım ve görsellerin tüm hakları saklıdır. İzin alınmadan kopyalanamaz, çoğaltılamaz veya ticari amaçla kullanılamaz.</p>
+
+        <h2>6. Sorumluluğun sınırı</h2>
+        <p>Sitenin kesintisiz veya hatasız çalışacağı garanti edilmez. Siteye erişimde yaşanan teknik aksaklıklar ya da sitedeki genel bilgilere dayanılarak yapılan işlemler nedeniyle doğabilecek zararlardan, kanunen sorumluluğun sınırlandırılabildiği ölçüde sorumluluk kabul edilmez.</p>
+
+        <h2>7. Bağlantılar</h2>
+        <p>Bu sitede üçüncü kişilere ait internet sitelerine veya hizmetlere yönlendiren bağlantı bulunmamaktadır.</p>
+
+        <h2>8. Kişisel veriler</h2>
+        <p>Kişisel verilerinizin işlenmesine ilişkin bilgiler <a asp-page="/Kvkk">Gizlilik ve KVKK Aydınlatma Metni</a>’nde yer almaktadır.</p>
+
+        <h2>9. Değişiklikler ve uygulanacak hukuk</h2>
+        <p>Bu koşullar önceden bildirim yapılmaksızın güncellenebilir; güncel metin her zaman bu sayfada yayınlanır. Bu koşullara Türk hukuku uygulanır.</p>
+
+        <h2>10. İletişim</h2>
+        <p>Sorularınız için: @firm.Email · @firm.PhoneDisplay</p>
+
+        <p class="hint">Son güncelleme: 15 Aralık 2026</p>
+        <a class="btn btn-navy" href="/">Ana sayfaya dön</a>
+    </div>
+</section>

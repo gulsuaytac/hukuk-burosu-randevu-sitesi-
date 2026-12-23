@@ -1,0 +1,68 @@
+@page
+@model MizanHukuk.Web.Pages.Admin.IndexModel
+@{
+    ViewData.SetMetadata(title: "Büro paneli", noIndex: true);
+}
+
+<section class="section">
+    <div class="wrap">
+        <div class="admin-head">
+            <div class="section-head">
+                <p class="eyebrow">Büro paneli</p>
+                <h1>Randevu talepleri</h1>
+                <p class="hint">Son 30 gün ve sonrası. Bir talebi onayladığınızda veya iptal ettiğinizde takvim hemen güncellenir.</p>
+            </div>
+            <form method="post" asp-page-handler="Logout"><button class="btn btn-outline" type="submit">Çıkış yap</button></form>
+        </div>
+
+        @if (!Model.EmailSendingEnabled)
+        {
+            <p class="notice notice--spaced" role="status">
+                <b>E-posta gönderimi kapalı.</b> E-posta sunucusu (SMTP) henüz ayarlanmadığı için danışanlara ve büroya hiçbir e-posta gitmiyor.
+                Randevu onayı ve iptallerini danışanlara telefonla bildirin. Ayar için docs/KURULUM.md → "E-posta bildirimleri".
+            </p>
+        }
+
+        @if (Model.StatusMessage is not null)
+        {
+            <p class="notice @(Model.StatusIsError ? "notice--spaced" : "notice--ok")" role="status">@Model.StatusMessage</p>
+        }
+
+        <div class="card admin">
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Tarih</th><th>Müvekkil</th><th>İletişim</th><th>Konu</th><th>Not</th><th>Durum</th></tr></thead>
+                    <tbody>
+                    @if (Model.Appointments.Count == 0)
+                    {
+                        <tr><td colspan="6" class="hint">Henüz randevu talebi yok. Müvekkiller formu gönderdikçe burada listelenir.</td></tr>
+                    }
+                    @foreach (var appointment in Model.Appointments)
+                    {
+                        <tr>
+                            <td class="num">@Labels.LongDate(appointment.Date)<br>@Labels.Time(appointment.Time)</td>
+                            <td>@appointment.Client.FullName<br><span class="hint">@Labels.MeetingTypeName(appointment.MeetingType)</span></td>
+                            <td class="num">@appointment.Client.Phone<br><span class="hint">@appointment.Client.Email</span></td>
+                            <td>@appointment.PracticeArea</td>
+                            <td class="admin__note">@(appointment.Note ?? "—")</td>
+                            <td>
+                                <form method="post" asp-page-handler="ChangeStatus" class="status-form">
+                                    <input type="hidden" name="id" value="@appointment.Id">
+                                    <span class="pill @Labels.StatusCssClass(appointment.Status)">@Labels.StatusName(appointment.Status)</span>
+                                    <select name="status" aria-label="Yeni durum">
+                                        @foreach (var (status, label) in Labels.Statuses)
+                                        {
+                                            <option value="@status" selected="@(appointment.Status == status)">@label</option>
+                                        }
+                                    </select>
+                                    <button class="btn btn-small" type="submit" data-loading-text="Kaydediliyor…">Kaydet</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

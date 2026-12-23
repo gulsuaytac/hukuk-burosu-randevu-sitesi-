@@ -1,0 +1,108 @@
+@inject IOptions<FirmOptions> FirmOptions
+@{
+    var firm = FirmOptions.Value;
+    var meta = PageMetadata.From(ViewData);
+    var isAdminPage = ViewContext.RouteData.Values["page"] is string page && page.StartsWith("/Admin");
+    var noIndex = meta.NoIndex || isAdminPage;
+    var title = meta.FullTitle(firm);
+    var description = meta.DescriptionOrDefault(firm);
+    var canonicalUrl = SiteUrl.Absolute(Context, firm, meta.CanonicalPath ?? Context.Request.Path.Value ?? "/");
+    var ogImageUrl = SiteUrl.Absolute(Context, firm, "/og-image.png");
+}
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>@title</title>
+    <meta name="description" content="@description">
+    @if (noIndex)
+    {
+        <meta name="robots" content="noindex, nofollow">
+    }
+    else
+    {
+        <link rel="canonical" href="@canonicalUrl">
+    }
+
+    @* Paylaşım önizlemesi (mesajlaşma uygulamaları, sosyal ağlar) *@
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="@firm.Name">
+    <meta property="og:title" content="@title">
+    <meta property="og:description" content="@description">
+    <meta property="og:url" content="@canonicalUrl">
+    <meta property="og:image" content="@ogImageUrl">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="@firm.LawyerName – avukatlık ve hukuki danışmanlık">
+    <meta name="twitter:card" content="summary_large_image">
+
+    @* Sekme simgesi ve ana ekrana ekleme *@
+    <link rel="icon" href="~/favicon.ico" sizes="32x32">
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png">
+    <meta name="theme-color" content="#13254a">
+
+    <script src="~/js/js-enabled.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @* Yazı tipleri sitenin kendi sunucusundan gelir; ilk ekranda gerekenler önceden yüklenir. *@
+    <link rel="preload" href="~/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="~/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true">
+    @if (!isAdminPage)
+    {
+        <partial name="_Analytics" />
+    }
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="@(isAdminPage ? null : "has-mobile-cta")">
+<a class="skip-link" href="#ust">İçeriğe geç</a>
+<header class="site-header">
+    <div class="wrap">
+        <partial name="_Brand" />
+        <nav class="main-nav" aria-label="Ana menü">
+            <a href="/#alanlar">Çalışma alanları</a>
+            <a href="/#surec">Süreç</a>
+            <a href="/#avukat">Avukatımız</a>
+            <a href="/#sss">SSS</a>
+            <a href="/#iletisim">İletişim</a>
+        </nav>
+        <a class="btn btn-gold" href="/#randevu">Randevu al</a>
+    </div>
+</header>
+
+<main id="ust">
+    @RenderBody()
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <partial name="_Brand" view-data='new ViewDataDictionary(ViewData) { ["IconSize"] = 28 }' />
+        <p class="site-footer__legal">Bu internet sitesi, 1136 sayılı Avukatlık Kanunu'nun 55. maddesi ve Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği uyarınca yalnızca tanıtım ve bilgilendirme amacı taşır. Sitedeki bilgiler hukuki görüş niteliğinde değildir; somut durumunuz için avukatınıza danışınız. © @DateTime.Now.Year @firm.Name.</p>
+        <nav class="site-footer__links" aria-label="Yasal metinler">
+            <a asp-page="/Kvkk">Gizlilik ve KVKK Aydınlatma Metni</a>
+            <a asp-page="/KullanimKosullari">Kullanım Koşulları</a>
+        </nav>
+    </div>
+</footer>
+
+@if (!isAdminPage)
+{
+    @* Telefonda altta sabit duran çubuk; masaüstünde görünmez. *@
+    <nav class="mobile-cta" aria-label="Hızlı iletişim">
+        <a class="btn btn-gold mobile-cta__primary" href="/#randevu">Randevu al</a>
+        <a class="btn mobile-cta__icon mobile-cta__call" href="tel:@firm.PhoneDisplay.Replace(" ", "")" aria-label="Telefonla arayın: @firm.PhoneDisplay">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+        </a>
+    </nav>
+}
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

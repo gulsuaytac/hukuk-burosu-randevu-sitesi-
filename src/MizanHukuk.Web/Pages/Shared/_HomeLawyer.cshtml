@@ -1,0 +1,44 @@
+﻿@model IndexModel
+@inject IWebHostEnvironment Environment
+@{
+    var photo = Model.Firm.LawyerPhoto;
+    var hasPhoto = !string.IsNullOrWhiteSpace(photo) && Environment.WebRootFileProvider.GetFileInfo(photo).Exists;
+}
+@*
+    Avukat tanıtımı. Avukatlık Kanunu m.55 ve TBB Reklam Yasağı Yönetmeliği gereği metin bilgilendirici tutulmuştur:
+    övücü sıfat, başarı vaadi veya karşılaştırma içermez.
+*@
+
+<section class="section" id="avukat">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">Avukatımız</p>
+            <h2>Avukat hakkında</h2>
+            <div class="rule"></div>
+        </div>
+        <article class="card lawyer">
+            @if (hasPhoto)
+            {
+                <img class="lawyer__photo" src="@photo" asp-append-version="true" alt="@Model.Firm.LawyerName" width="720" height="900" loading="lazy" decoding="async">
+            }
+            else
+            {
+                <div class="lawyer__monogram" aria-hidden="true">AS</div>
+            }
+            <div>
+                <h3>@Model.Firm.LawyerName</h3>
+                <p class="lawyer__role">Kurucu avukat</p>
+                <div class="lawyer__bio">
+                    <p>@Model.Firm.LawyerName, aşağıdaki alanlarda hukuki danışmanlık ve dava takibi hizmeti vermektedir. (Örnek metin)</p>
+                    <p>Görüşmeler büroda yüz yüze, video görüşmesiyle veya telefonla yapılmaktadır.</p>
+                </div>
+                <ul class="lawyer__areas" aria-label="Çalışma alanları">
+                    @foreach (var area in Model.PracticeAreas)
+                    {
+                        <li>@area.Name</li>
+                    }
+                </ul>
+            </div>
+        </article>
+    </div>
+</section>

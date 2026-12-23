@@ -1,0 +1,17 @@
+@inject IOptions<AnalyticsOptions> AnalyticsOptions
+@{
+    var analytics = AnalyticsOptions.Value;
+}
+@* Çerezsiz ziyaret istatistiği. Büro panelinde yüklenmez (_Layout.cshtml). Ayar: appsettings.json → Analytics *@
+@if (analytics.IsEnabled)
+{
+    @switch (analytics.Provider)
+    {
+        case AnalyticsProvider.Plausible:
+            <script defer data-domain="@analytics.SiteId" src="@analytics.EffectiveScriptUrl"></script>
+            break;
+        case AnalyticsProvider.Umami:
+            <script defer data-website-id="@analytics.SiteId" data-do-not-track="true" src="@analytics.EffectiveScriptUrl"></script>
+            break;
+    }
+}

@@ -1,0 +1,85 @@
+﻿@page "/kvkk-aydinlatma-metni"
+@inject IOptions<FirmOptions> FirmOptions
+@inject IOptions<BookingOptions> BookingOptions
+@inject IOptions<AnalyticsOptions> AnalyticsOptions
+@inject MizanHukuk.Infrastructure.Persistence.SqliteDatabaseBackup Backup
+@inject IOptions<MizanHukuk.Infrastructure.Persistence.BackupOptions> BackupOptions
+@{
+    ViewData.SetMetadata(
+        title: "Gizlilik ve KVKK Aydınlatma Metni",
+        description: "Randevu formunda paylaştığınız kişisel verilerin nasıl işlendiği, ne kadar saklandığı ve KVKK kapsamındaki haklarınız.",
+        canonicalPath: "/kvkk-aydinlatma-metni"); // /gizlilik-politikasi adresi buraya yönlendirilir
+    var firm = FirmOptions.Value;
+    var retention = BookingOptions.Value.RetentionText;
+    var analytics = AnalyticsOptions.Value;
+}
+@*
+    Veri sorumlusu, e-posta, adres ve saklama süresi appsettings.json'dan gelir (Firm, Booking:RetentionMonths).
+    Hosting firması veya e-posta servisi değişirse "5. Aktarım" bölümünü güncelleyin.
+*@
+
+<section class="section page-narrow">
+    <div class="wrap legal-text">
+        <p class="eyebrow">6698 sayılı Kişisel Verilerin Korunması Kanunu</p>
+        <h1>Randevu Sistemi Aydınlatma Metni</h1>
+        <p>Bu metin, internet sitemizdeki randevu formu aracılığıyla paylaştığınız kişisel verilerin nasıl işlendiğini, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“KVKK”) 10. maddesi uyarınca açıklamak amacıyla hazırlanmıştır.</p>
+
+        <h2>1. Veri sorumlusu</h2>
+        <p>Kişisel verileriniz, veri sorumlusu sıfatıyla <b>@firm.DataControllerName</b> (“Avukat”) tarafından işlenmektedir.</p>
+        <p>İletişim: @firm.Email@if (firm.HasAddress) {<text> · @firm.Address</text>}</p>
+
+        <h2>2. İşlenen kişisel veriler</h2>
+        <ul>
+            <li><b>Kimlik:</b> ad soyad</li>
+            <li><b>İletişim:</b> telefon numarası, e-posta adresi</li>
+            <li><b>Talep bilgileri:</b> görüşme konusu, görüşme şekli, randevu tarihi ve saati, konuya ilişkin açıklamanız</li>
+            <li><b>İşlem güvenliği:</b> IP adresi. Kötüye kullanımı önlemek için en fazla 15 dakika süreyle yalnızca sunucu belleğinde tutulur, kalıcı olarak kaydedilmez.</li>
+        </ul>
+        <p>Açıklama alanına sağlık bilgisi, ceza mahkûmiyeti gibi özel nitelikli kişisel veri yazmamanızı rica ederiz. Bu tür bilgiler gerekirse görüşme sırasında, Avukatlık Kanunu’ndaki sır saklama yükümlülüğü kapsamında alınır (bkz. 4. bölüm, KVKK m.6).</p>
+
+        <h2>3. İşleme amaçları</h2>
+        <ul>
+            <li>Randevu talebinizin alınması, planlanması ve sizinle iletişime geçilmesi</li>
+            <li>Ön görüşme öncesinde talebinizin hangi hukuk alanına ilişkin olduğunun değerlendirilmesi</li>
+            <li>Randevu onayı, değişikliği ve iptaline ilişkin bilgilendirme yapılması</li>
+            <li>İnternet sitesinin güvenliğinin sağlanması ve kötüye kullanımın önlenmesi</li>
+            <li>Danışmanlık veya avukatlık ücretinin kararlaştırılan koşullarda ödenmemesi hâlinde, ücret alacağının icra takibi dâhil yasal yollarla tahsil edilmesi</li>
+        </ul>
+
+        <h2>4. Toplama yöntemi ve hukuki sebepler</h2>
+        <p>Kişisel verileriniz, bu internet sitesindeki randevu formu aracılığıyla elektronik ortamda, otomatik yollarla toplanır ve şu hukuki sebeplere dayanılarak işlenir:</p>
+        <ul>
+            <li><b>KVKK m.5/2-c:</b> bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması kaydıyla, sözleşmenin taraflarına ait kişisel verilerin işlenmesinin gerekli olması (randevu talebi, avukatlık hizmetine ilişkin ön görüşmenin kurulmasına yöneliktir)</li>
+            <li><b>KVKK m.5/2-e:</b> bir hakkın tesisi, kullanılması veya korunması için veri işlemenin zorunlu olması (ödenmeyen danışmanlık veya avukatlık ücretinin icra takibi dâhil yasal yollarla tahsili)</li>
+            <li><b>KVKK m.5/2-f:</b> ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması (internet sitesinin güvenliği)</li>
+        </ul>
+        <p><b>Özel nitelikli kişisel veriler (KVKK m.6):</b> Sağlık, ceza mahkûmiyeti ve güvenlik tedbirleri gibi özel nitelikli kişisel verilerinizi randevu formuna yazmamanızı rica ederiz. Hukuki desteğin sağlanabilmesi için bu verilerin görüşme sırasında veya sonrasında işlenmesi gerekirse; KVKK m.6/3-d (bir hakkın tesisi, kullanılması veya korunması için zorunlu olması) ve m.6/3-b (kanunlarda açıkça öngörülmesi) hukuki sebeplerine dayanılarak, bu sebeplerin bulunmadığı durumlarda ise m.6/3-a uyarınca açık rızanız alınarak işlenir. Özel nitelikli kişisel verilerin işlenmesinde, KVKK m.6/4 uyarınca Kişisel Verileri Koruma Kurulu’nca belirlenen yeterli önlemler alınır.</p>
+
+        <h2>5. Aktarım</h2>
+        <p>Kişisel verileriniz yalnızca yukarıdaki amaçlarla ve bu amaçların gerektirdiği ölçüde aşağıdaki alıcılara aktarılır:</p>
+        <ul>
+            <li><b>Yurt içi – barındırma ve e-posta hizmeti:</b> İnternet sitesi, randevu kayıtları ve randevu talebiniz hakkında size ve Avukata gönderilen bilgilendirme e-postaları, Türkiye’de yerleşik bir barındırma (hosting) hizmeti sağlayıcısının Türkiye’deki sunucularında tutulur ve bu sunucular üzerinden iletilir. Kişisel verileriniz bu kapsamda yurt dışına aktarılmaz.</li>
+            <li><b>İcra daireleri ve yargı mercileri:</b> Ücret alacağının tahsili için icra takibi başlatılması veya dava açılması hâlinde, takibin ya da davanın yürütülmesi için gerekli kimlik ve iletişim bilgileriniz ilgili icra dairesine ve mahkemelere.</li>
+            <li><b>Yetkili kurumlar:</b> Kanunen yetkili kamu kurum ve kuruluşlarına, talep hâlinde ve mevzuatın gerektirdiği ölçüde.</li>
+        </ul>
+
+        <h2>6. Saklama süresi</h2>
+        <p>Randevu kayıtları, randevu tarihinden itibaren <b>@retention</b> sonra sistemden otomatik olarak ve kalıcı biçimde silinir. Avukatlık hizmeti almaya karar vermeniz hâlinde, dosyanıza ilişkin bilgiler ayrıca avukatlık mevzuatında öngörülen süreler boyunca saklanır. Ödenmemiş bir ücret alacağı bulunması hâlinde, alacağın tahsili için gerekli bilgiler, alacağa ilişkin zamanaşımı süresi ve başlatılan icra takibi ya da dava sonuçlanıncaya kadar ayrıca saklanır.@if (Backup.IsAvailable) {<text> Veri kaybına karşı alınan sistem yedekleri en fazla <b>@BackupOptions.Value.KeepDays gün</b> saklanır ve bu sürenin sonunda otomatik olarak silinir.</text>}</p>
+
+        <h2>7. Çerezler</h2>
+        <p>Bu sitede reklam, analiz veya takip amaçlı çerez kullanılmaz. Yalnızca sitenin çalışması için zorunlu olan çerezler kullanılır: formların sahte isteklere karşı korunması için bir güvenlik çerezi ve randevu onay bilgisinin bir sonraki sayfaya taşınması için kısa süreli bir çerez.</p>
+        @if (analytics.IsEnabled)
+        {
+            <p><b>Ziyaret istatistikleri:</b> Sitenin hangi sayfalarının ne kadar ziyaret edildiğini görmek için çerez kullanmayan @analytics.ProviderDisplayName hizmetinden yararlanılır. Bu hizmet sizi tanımlayan bir kayıt oluşturmaz, cihazınıza bilgi kaydetmez ve IP adresinizi saklamaz; yalnızca sayfa adı, yönlendiren site, ülke, tarayıcı ve cihaz türü gibi bilgiler toplu (anonim) olarak raporlanır. Hizmet sağlayıcının sunucuları yurt dışında bulunabilir.@if (analytics.Provider == AnalyticsProvider.Umami) {<text> Tarayıcınızda “İzleme yapma” (Do Not Track) ayarı açıksa ölçüm yapılmaz.</text>}</p>
+        }
+
+        <h2>8. Haklarınız (KVKK m.11)</h2>
+        <p>Veri sorumlusuna başvurarak; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme, düzeltme ve silme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+
+        <h2>9. Başvuru</h2>
+        <p>Taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’e uygun olarak, kimliğinizi tespit edici bilgilerle birlikte yazılı olarak veya <b>@firm.Email</b> adresine e-posta ile iletebilirsiniz. Başvurunuz, niteliğine göre en kısa sürede ve en geç otuz gün içinde ücretsiz olarak sonuçlandırılır.</p>
+
+        <p class="hint">Son güncelleme: 14 Aralık 2026</p>
+        <a class="btn btn-navy" href="/#randevu">Randevu formuna dön</a>
+    </div>
+</section>

@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+*.db
+*.db-shm
+*.db-wal
+
+# Yayın ayarları yalnızca sunucuda
+appsettings.Production.json
+backups/
+App_Data/
+TestResults/
+*.log
+.env

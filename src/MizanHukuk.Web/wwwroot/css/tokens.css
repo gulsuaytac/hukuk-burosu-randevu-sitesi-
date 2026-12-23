@@ -1,0 +1,45 @@
+/*
+ * Tasarım değişkenleri: renk, yazı tipi, ölçü.
+ * Sitenin rengini değiştirmek için yalnızca bu dosyayı düzenleyin.
+ * Düzen: lacivert üst menü, beyaz/fildişi giriş, beyaz bölümler, fildişi randevu masası, lacivert alt bilgi.
+ */
+:root {
+  /* Zeminler */
+  --paper: #ffffff;
+  --paper-2: #f4f6fa;
+  --ivory: #fbf8f1;
+  --line: #dde2ec;
+
+  /* Metin */
+  --ink: #0f1d36;
+  --ink-2: #4a566f;
+
+  /* Lacivert */
+  --navy: #13254a;
+  --navy-deep: #0b1730;
+  --on-navy: #f2efe7;
+  --on-navy-2: #b9c2d6;
+
+  /* Altın */
+  --gold: #a8833a;      /* beyaz üzerinde yazı için */
+  --gold-hi: #d4b06a;   /* lacivert üzerinde ve dolgu için */
+  --gold-soft: #f3ead7;
+
+  /* Durum renkleri */
+  --ok: #2c7651;   --ok-bg: #e3f1e9;
+  --warn: #97661a; --warn-bg: #f8eedb;
+  --bad: #a23a3a;  --bad-bg: #f7e4e4;
+
+  /* Yazı tipleri */
+  --font-display: "Marcellus", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Ölçüler */
+  --gutter: clamp(16px, 4vw, 40px);
+  --wrap: 1160px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow: 0 18px 40px -24px rgba(19, 37, 74, .28);
+
+  color-scheme: light;
+}

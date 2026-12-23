@@ -1,0 +1,25 @@
+@page
+@model MizanHukuk.Web.Pages.Admin.GirisModel
+@{
+    ViewData.SetMetadata(title: "Büro paneli girişi", noIndex: true);
+}
+
+<section class="section page-narrow">
+    <div class="wrap">
+        <form class="card login" method="post">
+            <h1>Büro paneli</h1>
+            @if (Model.ShowSetupHint)
+            {
+                <p class="notice">Yönetici şifresi ayarlanmamış ya da <code>PasswordHash</code> alanına şifre özeti yerine başka bir şey yazılmış. docs/KURULUM.md dosyasındaki "Büro paneli şifresi" bölümüne bakın.</p>
+            }
+            <div class="field"><label for="username">Kullanıcı adı</label><input id="username" name="Username" value="@Model.Username" autocomplete="username" required></div>
+            <div class="field"><label for="password">Şifre</label><input id="password" name="Password" type="password" autocomplete="current-password" required></div>
+            <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl">
+            @if (Model.ErrorMessage is not null)
+            {
+                <p class="form-error" role="alert">@Model.ErrorMessage</p>
+            }
+            <button class="btn btn-navy" type="submit" data-loading-text="Giriş yapılıyor…">Giriş yap</button>
+        </form>
+    </div>
+</section>
